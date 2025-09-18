@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda Felina | Alimentos y Juguetes</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --cat-bg:#fffdfa; --cat-ink:#2b2b2b; --cat-primary:#ff9ec7; --cat-secondary:#ffdcae; --cat-accent:#8ecae6; --cat-card:#ffffff;
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 20% -10%, #fff1f6 0 50%, transparent 51%) no-repeat,
+        radial-gradient(ellipse at 120% 10%, #eef9ff 0 45%, transparent 46%) no-repeat,
+        var(--cat-bg);
+      color:var(--cat-ink);
+      min-height:100dvh;
+    }
+    .paw-bg{
+      background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e9d5ff'%3E%3Cellipse cx='6' cy='7' rx='2.3' ry='2.1'/%3E%3Cellipse cx='12' cy='6.2' rx='2.3' ry='2.1'/%3E%3Cellipse cx='18' cy='7' rx='2.3' ry='2.1'/%3E%3Cellipse cx='12' cy='13.2' rx='4.2' ry='3.6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:26px 26px; background-repeat:repeat;
+    }
+    .cat-navbar{
+      position:relative; background:linear-gradient(90deg,var(--cat-primary),var(--cat-accent)); color:#fff; padding:1.2rem 0;
+      border-bottom-left-radius:1rem; border-bottom-right-radius:1rem; box-shadow:0 6px 30px rgba(255,158,199,.25);
+    }
+    .ear{ position:absolute; width:70px; height:70px; background:var(--cat-primary); top:-30px;
+      border-radius:10px 90% 0 90%/10px 90% 0 90%; filter:drop-shadow(0 6px 10px rgba(0,0,0,.08)); }
+    .ear.left{ left:40px; transform:rotate(-45deg); }
+    .ear.right{ right:40px; transform:rotate(45deg); }
+    .cat-brand{ display:flex; align-items:center; gap:.75rem; }
+    .cat-brand img{ width:56px; height:56px; border-radius:12px; object-fit:cover; border:3px solid #fff; }
+    .cat-chip{ background:rgba(255,255,255,.25); color:#fff; padding:.25rem .6rem; border-radius:999px; font-size:.8rem; }
+
+    .section-title{ color:#6d2e46; font-weight:800; display:flex; align-items:center; gap:.5rem; }
+    .section-title::before{ content:'🐾'; }
+
+    .card{ border:1px solid rgba(0,0,0,.06); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.04); background:var(--cat-card); }
+    .card.cat-product:hover{ transform:translateY(-3px); transition:.15s ease; box-shadow:0 18px 40px rgba(0,0,0,.08); }
+    .card-img-top{ border-top-left-radius:16px; border-top-right-radius:16px; }
+    #gallery .card-img-top{ height:190px; object-fit:cover; }
+
+    .btn-primary{ background:var(--cat-primary); border-color:var(--cat-primary); }
+    .btn-primary:hover{ filter:brightness(.95); }
+    .btn-outline-secondary{ border-color:var(--cat-primary); color:var(--cat-primary); }
+    .btn-outline-secondary:hover{ background:var(--cat-primary); color:#fff; }
+    .btn-outline-dark{ border-color:#6d2e46; color:#6d2e46; }
+    .btn-outline-dark:hover{ background:#6d2e46; color:#fff; }
+
+    .badge-fluffy{ background:var(--cat-secondary); color:#5a3a00; }
+    .pill{ background:#fff; border:1px dashed #ead9ff; border-radius:12px; padding:.75rem; }
+    .kawaii{ font-size:.9rem; background:#fff0f5; border:1px solid #ffd6e8; padding:.15rem .5rem; border-radius:999px; }
+    .price{ color:#2a7f62; font-weight:800; }
+    footer small{ color:#6c757d; }
+    .offcanvas-header{ border-bottom:1px dashed #f6cfe2; }
+  </style>
+</head>
+<body class="paw-bg">
+
+  <!-- Encabezado con orejitas -->
+  <div class="cat-navbar">
+    <span class="ear left"></span><span class="ear right"></span>
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="cat-brand">
+          <img src="https://picsum.photos/seed/logo-cat/120/120" alt="Logo Tienda Felina">
+          <div>
+            <h1 class="h4 mb-0 text-white">Tienda Felina</h1>
+            <span class="cat-chip">Alimentos y juguetes con amor gatuno</span>
+          </div>
+        </div>
+
+        <!-- Botón carrito -->
+        <button id="btnCart" class="btn btn-light position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-label="Abrir carrito">
+          🛒 Carrito
+          <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container my-4">
+
+    <!-- Lista de tareas -->
+    <section class="mb-5">
+      <h2 class="section-title h5 mb-3">Lista de tareas gatunas</h2>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-7">
+          <label for="taskInput" class="form-label">Nueva tarea</label>
+          <input id="taskInput" type="text" class="form-control" placeholder="Comprar alimento premium para Michi…">
+          <div class="form-text">Tip: presiona Enter para agregar.</div>
+        </div>
+        <div class="col-md-3 d-grid">
+          <button id="btnAddTask" type="button" class="btn btn-primary">Agregar tarea</button>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button id="btnRemoveFirst" type="button" class="btn btn-outline-secondary">Eliminar primera</button>
+        </div>
+      </div>
+      <ul id="todoList" class="list-group mt-3">
+        <li id="tarea-1" class="list-group-item d-flex align-items-center justify-content-between">
+          Comprar croquetas saludables <span class="badge bg-light text-dark">#1</span>
+        </li>
+        <li id="tarea-2" class="list-group-item d-flex align-items-center justify-content-between">
+          Comprar juguetes interactivos <span class="badge bg-light text-dark">#2</span>
+        </li>
+        <li id="tarea-3" class="list-group-item d-flex align-items-center justify-content-between">
+          Reservar cita con el veterinario <span class="badge bg-light text-dark">#3</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Formulario: URL o archivo -->
+    <section class="mb-4">
+      <h2 class="section-title h5 mb-3">Agregar imágenes a la galería</h2>
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-6">
+          <label for="imgUrl" class="form-label">URL de la imagen</label>
+          <input id="imgUrl" type="url" class="form-control" placeholder="https://ejemplo.com/imagen.jpg">
+          <div class="form-text">Ej: https://picsum.photos/seed/michi1/900/600</div>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="imgFile" class="form-label">…o sube un archivo</label>
+          <input id="imgFile" type="file" accept="image/*" class="form-control">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <button id="btnAdd" type="button" class="btn btn-primary">Agregar</button>
+        </div>
+      </div>
+      <div class="pill mt-3">
+        <small class="kawaii">🐱 Si no carga, usa <code>https://via.placeholder.com/900x600.png?text=Miau!</code></small>
+      </div>
+    </section>
+
+    <!-- Galería dinámica -->
+    <section class="mb-5">
+      <h2 class="section-title h5 mb-3">Galería de gatitos</h2>
+      <div id="gallery" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"></div>
+    </section>
+
+    <!-- Productos -->
+    <section class="mb-5">
+      <h2 class="section-title h5 mb-3">Productos destacados</h2>
+      <div id="galeria" class="row g-4">
+        <!-- Alimento premium -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card cat-product h-100">
+            <img src="https://picsum.photos/seed/alimento/900/600" class="card-img-top" alt="Alimento premium">
+            <div class="card-body">
+              <h5 class="card-title">Alimento Premium</h5>
+              <p class="card-text mb-1">Croquetas naturales para gatos adultos.</p>
+              <p class="price">$499.00 MXN</p>
+              <p class="card-text small text-secondary extra d-none">Sin conservadores, con omega-3 y taurina.</p>
+              <span class="badge badge-fluffy seleccionado d-none">😺 Seleccionado</span>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0">
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary btn-select w-50">Seleccionar</button>
+                <button class="btn btn-outline-secondary btn-unselect w-50">Quitar</button>
+              </div>
+              <button class="btn btn-sm btn-outline-dark w-100 mt-2 btn-add-cart">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+        <!-- Juguete interactivo -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card cat-product h-100">
+            <img src="https://picsum.photos/seed/juguete/900/600" class="card-img-top" alt="Juguete interactivo">
+            <div class="card-body">
+              <h5 class="card-title">Juguete Interactivo</h5>
+              <p class="card-text mb-1">Pelota con luces y movimiento automático.</p>
+              <p class="price">$299.00 MXN</p>
+              <p class="card-text small text-secondary extra d-none">Estimula la actividad física de tu gato.</p>
+              <span class="badge badge-fluffy seleccionado d-none">😺 Seleccionado</span>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0">
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary btn-select w-50">Seleccionar</button>
+                <button class="btn btn-outline-secondary btn-unselect w-50">Quitar</button>
+              </div>
+              <button class="btn btn-sm btn-outline-dark w-100 mt-2 btn-add-cart">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+        <!-- Cama -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card cat-product h-100">
+            <img src="https://picsum.photos/seed/cama/900/600" class="card-img-top" alt="Cama para gato">
+            <div class="card-body">
+              <h5 class="card-title">Cama Suavecita</h5>
+              <p class="card-text mb-1">Cama ultra suave y cálida para descanso.</p>
+              <p class="price">$399.00 MXN</p>
+              <p class="card-text small text-secondary extra d-none">Ideal para gatos pequeños y medianos.</p>
+              <span class="badge badge-fluffy seleccionado d-none">😺 Seleccionado</span>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0">
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary btn-select w-50">Seleccionar</button>
+                <button class="btn btn-outline-secondary btn-unselect w-50">Quitar</button>
+              </div>
+              <button class="btn btn-sm btn-outline-dark w-100 mt-2 btn-add-cart">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PANEL CARRITO -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" aria-labelledby="cartLabel">
+    <div class="offcanvas-header">
+      <h5 id="cartLabel" class="mb-0">Tu carrito 🐾</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul id="cartList" class="list-group mb-3"></ul>
+      <div class="d-flex justify-content-between align-items-center fw-bold">
+        <span>Total:</span><span id="cartTotal">$0.00</span>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <button id="btnCheckout" class="btn btn-primary">Pagar</button>
+        <button id="btnClearCart" class="btn btn-outline-secondary">Vaciar carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container pb-4">
+    <small>© Tienda Felina. Hecho con 🐈 y amor para tus michis.</small>
+  </footer>
+
+  <!-- Bootstrap JS (bundle, necesario para offcanvas) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  // ======= JS de la página (todo en un lugar) =======
+  document.addEventListener('DOMContentLoaded', () => {
+    /* Productos: seleccionar / quitar */
+    const galeria = document.getElementById('galeria');
+    galeria?.addEventListener('click', (e) => {
+      const isSelect = e.target.classList.contains('btn-select');
+      const isUnselect = e.target.classList.contains('btn-unselect');
+      if (!isSelect && !isUnselect) return;
+      const card  = e.target.closest('.cat-product');
+      const badge = card.querySelector('.seleccionado');
+      const extra = card.querySelector('.extra');
+      if (isSelect) { card.classList.add('border','border-2','border-success','shadow'); badge.classList.remove('d-none'); extra.classList.remove('d-none'); }
+      if (isUnselect){ card.classList.remove('border','border-2','border-success','shadow'); badge.classList.add('d-none');   extra.classList.add('d-none'); }
+    });
+
+    /* Galería dinámica (URL o archivo) */
+    const urlInput = document.getElementById('imgUrl');
+    const fileInput = document.getElementById('imgFile');
+    const btnAdd   = document.getElementById('btnAdd');
+    const gallery  = document.getElementById('gallery');
+
+    function inferTitleFromSrc(src){
+      try{ const u=new URL(src,location.href); return u.pathname.split('/').pop()||u.hostname||'Nueva imagen'; }
+      catch{ return 'Nueva imagen'; }
+    }
+    function addCardWithSrc(src){
+      const col=document.createElement('div'); col.className='col';
+      const card=document.createElement('div'); card.className='card h-100';
+      const img=document.createElement('img'); img.className='card-img-top'; img.alt='Imagen de galería'; img.src=src;
+      img.onerror=()=>{ img.src='https://via.placeholder.com/900x600.png?text=Michi+no+encontrado'; };
+      const body=document.createElement('div'); body.className='card-body';
+      const title=document.createElement('h6'); title.className='card-title mb-0'; title.textContent=inferTitleFromSrc(src);
+      body.appendChild(title); card.appendChild(img); card.appendChild(body); col.appendChild(card); gallery.appendChild(col);
+    }
+    btnAdd?.addEventListener('click', () => {
+      const url=(urlInput?.value||'').trim(); const file=fileInput?.files?.[0]||null;
+      if(!url && !file){ alert('Escribe una URL válida o selecciona un archivo.'); urlInput?.focus(); return; }
+      if(file){ const objectUrl=URL.createObjectURL(file); addCardWithSrc(objectUrl); setTimeout(()=>URL.revokeObjectURL(objectUrl),60000); fileInput.value=''; return; }
+      try{ const u=new URL(url); if(!/^https?:/.test(u.protocol)) throw 0; addCardWithSrc(u.toString()); urlInput.value=''; }
+      catch{ alert('La URL no es válida. Debe comenzar con http:// o https://'); urlInput?.focus(); }
+    });
+
+    /* Lista de tareas */
+    const taskInput=document.getElementById('taskInput');
+    const btnAddTask=document.getElementById('btnAddTask');
+    const btnRemoveFirst=document.getElementById('btnRemoveFirst');
+    const todoList=document.getElementById('todoList');
+
+    btnAddTask?.addEventListener('click', ()=>{
+      const text=taskInput.value.trim(); if(!text){ taskInput.focus(); return; }
+      const li=document.createElement('li');
+      li.className='list-group-item d-flex align-items-center justify-content-between';
+      li.id='tarea-'+(todoList.children.length+1);
+      li.innerHTML=`${text} <span class="badge bg-light text-dark">#${todoList.children.length+1}</span>`;
+      todoList.appendChild(li); taskInput.value=''; taskInput.focus();
+    });
+    taskInput?.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); btnAddTask?.click(); }});
+    btnRemoveFirst?.addEventListener('click', ()=>{
+      const first=todoList.querySelector('li'); if(!first){ alert('La lista ya está vacía.'); return; } first.remove();
+    });
+
+    /* Carrito */
+    const cartList = document.getElementById('cartList');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartCountEl = document.getElementById('cartCount');
+    const btnClearCart = document.getElementById('btnClearCart');
+    const btnCheckout = document.getElementById('btnCheckout');
+
+    let cart = [];
+    const money = n => n.toLocaleString('es-MX',{style:'currency', currency:'MXN'});
+
+    function loadCart(){
+      try{ cart = JSON.parse(localStorage.getItem('cart-felina')||'[]') }catch{ cart=[]; }
+      renderCart();
+    }
+    function saveCart(){ localStorage.setItem('cart-felina', JSON.stringify(cart)); }
+
+    function addToCart(name, price){
+      const found = cart.find(i => i.name===name && i.price===price);
+      if(found) found.qty += 1;
+      else cart.push({name, price, qty:1});
+      renderCart(); saveCart();
+    }
+    function removeIndex(idx){ cart.splice(idx,1); renderCart(); saveCart(); }
+    function changeQty(idx, delta){
+      cart[idx].qty += delta;
+      if(cart[idx].qty<=0) cart.splice(idx,1);
+      renderCart(); saveCart();
+    }
+    function renderCart(){
+      if(!cartList) return;
+      cartList.innerHTML = '';
+      let total = 0, count = 0;
+      cart.forEach((item, i)=>{
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex align-items-center justify-content-between';
+        const subtotal = item.price * item.qty;
+        total += subtotal; count += item.qty;
+        li.innerHTML = `
+          <div><strong>${item.qty}×</strong> ${item.name}</div>
+          <div class="d-flex align-items-center gap-2">
+            <div class="text-nowrap me-1">${money(subtotal)}</div>
+            <div class="btn-group btn-group-sm" role="group">
+              <button class="btn btn-outline-secondary btn-dec" data-idx="${i}">-</button>
+              <button class="btn btn-outline-secondary btn-inc" data-idx="${i}">+</button>
+              <button class="btn btn-outline-danger btn-remove" data-idx="${i}">✕</button>
+            </div>
+          </div>`;
+        cartList.appendChild(li);
+      });
+      cartTotalEl && (cartTotalEl.textContent = money(total));
+      if (cartCountEl){
+        cartCountEl.textContent = count;
+        cartCountEl.classList.toggle('d-none', count===0);
+      }
+      if(count===0){
+        cartList.innerHTML = '<li class="list-group-item text-center text-secondary">Tu carrito está vacío (miau)</li>';
+      }
+    }
+
+    // Añadir al carrito desde las tarjetas
+    galeria?.addEventListener('click', (e)=>{
+      if(!e.target.classList.contains('btn-add-cart')) return;
+      const card = e.target.closest('.cat-product');
+      const name = card.querySelector('.card-title').textContent.trim();
+      const priceText = card.querySelector('.price').textContent;
+      const price = parseFloat(priceText.replace(/[^0-9.]/g,''));
+      addToCart(name, isNaN(price)?0:price);
+    });
+
+    // Controles del panel carrito
+    cartList?.addEventListener('click', (e)=>{
+      const idx = +e.target.dataset.idx;
+      if(e.target.classList.contains('btn-remove')) removeIndex(idx);
+      if(e.target.classList.contains('btn-inc')) changeQty(idx, +1);
+      if(e.target.classList.contains('btn-dec')) changeQty(idx, -1);
+    });
+    btnClearCart?.addEventListener('click', ()=>{ cart=[]; renderCart(); saveCart(); });
+    btnCheckout?.addEventListener('click', ()=>{
+      if(cart.length===0) return alert('Tu carrito está vacío.');
+      alert('¡Gracias por tu compra! 😺 (demo)');
+      cart=[]; renderCart(); saveCart();
+    });
+
+    loadCart();
+  });
+  </script>
+</body>
+</html>
+

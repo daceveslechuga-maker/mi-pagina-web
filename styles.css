@@ -1,0 +1,83 @@
+:root{
+  /* Paleta gatuna pastel */
+  --cat-bg: #fffdfa;
+  --cat-ink:#2b2b2b;
+  --cat-primary:#ff9ec7;   /* rosita oreja */
+  --cat-secondary:#ffdcae; /* cremita */
+  --cat-accent:#8ecae6;    /* azul juguete */
+  --cat-card:#ffffff;
+}
+
+/* Fondo con suaves manchas y huellitas */
+body{
+  background:
+    radial-gradient(ellipse at 20% -10%, #fff1f6 0 50%, transparent 51%) no-repeat,
+    radial-gradient(ellipse at 120% 10%, #eef9ff 0 45%, transparent 46%) no-repeat,
+    var(--cat-bg);
+  color:var(--cat-ink);
+  min-height: 100dvh;
+}
+
+/* patrón de huellitas (SVG) */
+.paw-bg{
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e9d5ff'%3E%3Cellipse cx='6' cy='7' rx='2.3' ry='2.1'/%3E%3Cellipse cx='12' cy='6.2' rx='2.3' ry='2.1'/%3E%3Cellipse cx='18' cy='7' rx='2.3' ry='2.1'/%3E%3Cellipse cx='12' cy='13.2' rx='4.2' ry='3.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 26px 26px;
+  background-repeat: repeat;
+}
+
+/* Navbar con orejitas */
+.cat-navbar{
+  position:relative;
+  background: linear-gradient(90deg, var(--cat-primary), var(--cat-accent));
+  color:#fff;
+  padding:1.2rem 0;
+  border-bottom-left-radius:1rem; border-bottom-right-radius:1rem;
+  box-shadow: 0 6px 30px rgba(255,158,199,.25);
+  overflow: visible;
+}
+.ear{
+  position:absolute; width:70px; height:70px; background:var(--cat-primary);
+  top:-30px; border-radius:10px 90% 0 90%/10px 90% 0 90%;
+  transform: rotate(45deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.08));
+}
+.ear.left{ left:40px; transform: rotate(-45deg); }
+.ear.right{ right:40px; }
+
+.cat-brand{ display:flex; align-items:center; gap:.75rem; }
+.cat-brand img{ width:56px; height:56px; border-radius:12px; object-fit:cover; border:3px solid #fff; }
+.cat-chip{ background: rgba(255,255,255,.25); color:#fff; padding:.25rem .6rem; border-radius:999px; font-size:.8rem;}
+
+.section-title{ color:#6d2e46; font-weight:800; display:flex; align-items:center; gap:.5rem; }
+.section-title::before{ content:'🐾'; }
+
+/* Tarjetas y botones */
+.card{
+  border:1px solid rgba(0,0,0,.06);
+  border-radius:16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.04);
+  background: var(--cat-card);
+}
+.card.cat-product:hover{
+  transform: translateY(-3px); transition:.15s ease;
+  box-shadow: 0 18px 40px rgba(0,0,0,.08);
+}
+.card-img-top{ border-top-left-radius:16px; border-top-right-radius:16px; }
+#gallery .card-img-top{ height:190px; object-fit:cover; }
+
+.btn-primary{ background:var(--cat-primary); border-color:var(--cat-primary); }
+.btn-primary:hover{ filter:brightness(.95); }
+.btn-outline-secondary{ border-color:var(--cat-primary); color:var(--cat-primary);}
+.btn-outline-secondary:hover{ background:var(--cat-primary); color:#fff; }
+.btn-outline-dark{ border-color:#6d2e46; color:#6d2e46; }
+.btn-outline-dark:hover{ background:#6d2e46; color:#fff; }
+
+.badge-fluffy{ background: var(--cat-secondary); color:#5a3a00; }
+.pill{ background:#fff; border:1px dashed #ead9ff; border-radius:12px; padding:.75rem; }
+.kawaii{ font-size:.9rem; background:#fff0f5; border:1px solid #ffd6e8; padding:.15rem .5rem; border-radius:999px; }
+
+.price{ color:#2a7f62; font-weight:800; }
+footer small{ color:#6c757d; }
+
+/* Offcanvas carrito */
+.offcanvas-header{ border-bottom:1px dashed #f6cfe2; }
